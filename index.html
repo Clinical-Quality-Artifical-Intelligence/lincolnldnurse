@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lincoln Gombedza — Nurse Citizen Developer</title>
+    <meta name="description"
+        content="Lincoln Gombedza is a multi-award-winning Registered Learning Disability Nurse, Practice Educator, and Nurse Citizen Developer bridging healthcare and artificial intelligence." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+        rel="stylesheet" />
+    <style>
+        /* ═══════════════════════════════════════════════════════
+       DESIGN TOKENS — Neo-Brutalist / Bento Grid
+    ═══════════════════════════════════════════════════════ */
+        :root {
+            --bg: #fafaf9;
+            --bg-section: #f5f5f4;
+            --stone-800: #1c1917;
+            --stone-700: #44403c;
+            --stone-500: #78716c;
+            --stone-300: #d6d3d1;
+            --stone-200: #e7e5e3;
+            --blue: #2563eb;
+            --blue-hover: #1d4ed8;
+            --teal: #0d9488;
+            --orange: #ea580c;
+            --purple: #9333ea;
+            --rose: #e11d48;
+            --green: #16a34a;
+            --yellow: #f59e0b;
+            --shadow: 4px 4px 0px 0px rgba(28, 25, 23, 1);
+            --shadow-sm: 2px 2px 0px 0px rgba(28, 25, 23, 1);
+            --shadow-blue: 4px 4px 0px 0px rgba(37, 99, 235, 0.5);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --border: 2px solid var(--stone-800);
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════════════════ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--stone-800);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       FLOATING CONFETTI DOTS
+    ═══════════════════════════════════════════════════════ */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .confetti-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float-dot 15s ease-in-out infinite;
+        }
+
+        @keyframes float-dot {
+
+            0%,
+            100% {
+                transform: translateY(0px) translateX(0px);
+            }
+
+            25% {
+                transform: translateY(-20px) translateX(10px);
+            }
+
+            50% {
+                transform: translateY(-10px) translateX(-15px);
+            }
+
+            75% {
+                transform: translateY(-30px) translateX(5px);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       LAYOUT
+    ═══════════════════════════════════════════════════════ */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════ */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 0 80px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--yellow);
+            border: var(--border);
+            border-radius: 999px;
+            padding: 6px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 32px;
+            animation: wave-badge 2s ease-in-out infinite;
+        }
+
+        @keyframes wave-badge {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(3deg);
+            }
+
+            75% {
+                transform: rotate(-3deg);
+            }
+        }
+
+        .hero h1 {
+            font-family: var(--font-sans);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 .gradient-name {
+            background: linear-gradient(135deg, var(--teal), var(--blue), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-family: var(--font-serif);
+            font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+            color: var(--stone-700);
+            max-width: 720px;
+            margin: 0 auto 12px;
+            line-height: 1.6;
+        }
+
+        .hero-sub .highlight {
+            background: var(--stone-200);
+            border: 1px solid var(--stone-300);
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .hero-handle {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: var(--stone-500);
+            margin-bottom: 36px;
+        }
+
+        .hero-handle strong {
+            color: var(--stone-800);
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       BUTTONS
+    ═══════════════════════════════════════════════════════ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            border: var(--border);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.15s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .btn:active {
+            box-shadow: 1px 1px 0px 0px rgba(28, 25, 23, 1);
+            transform: translate(3px, 3px);
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: white;
+            border-color: var(--blue);
+            box-shadow: var(--shadow-blue);
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-hover);
+        }
+
+        .btn-primary:active {
+            box-shadow: 1px 1px 0px 0px rgba(37, 99, 235, 0.5);
+            transform: translate(3px, 3px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--stone-800);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-section);
+        }
+
+        .btn-icon {
+            padding: 14px 16px;
+            font-size: 1.2rem;
+        }
+
+        .divider {
+            border: none;
+            border-top: 2px solid var(--stone-200);
+            margin: 0;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       ABOUT
+    ═══════════════════════════════════════════════════════ */
+        .about {
+            background: var(--bg-section);
+            padding: 80px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .about h2 {
+            font-family: var(--font-sans);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 28px;
+        }
+
+        .about h2 .accent {
+            color: var(--teal);
+        }
+
+        .about-text {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--stone-700);
+            line-height: 1.75;
+        }
+
+        .about-text .kw-orange {
+            color: var(--orange);
+            font-weight: 700;
+        }
+
+        .about-text .kw-purple {
+            color: var(--purple);
+            font-weight: 700;
+            font-style: italic;
+        }
+
+        .about-text .kw-teal {
+            color: var(--teal);
+            font-weight: 700;
+        }
+
+        .about-text .kw-rose {
+            color: var(--rose);
+            font-weight: 700;
+        }
+
+        .about-text .kw-green {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .about-text .kw-blue {
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .about-text .code-tag {
+            background: var(--stone-200);
+            border: 1px solid var(--stone-300);
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.88em;
+        }
+
+        .about-text .highlight-box {
+            background: #fef9c3;
+            padding: 1px 4px;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-quote {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--stone-500);
+            margin-top: 20px;
+        }
+
+        .about-image-card {
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            background: white;
+        }
+
+        .about-image-card img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .about-image-card .caption {
+            padding: 14px 20px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-align: center;
+            background: white;
+            border-top: var(--border);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       CREDENTIALS RIBBON
+    ═══════════════════════════════════════════════════════ */
+        .credentials {
+            padding: 40px 0;
+            background: var(--stone-800);
+            color: white;
+            overflow: hidden;
+        }
+
+        .credentials-track {
+            display: flex;
+            gap: 48px;
+            animation: scroll-ribbon 20s linear infinite;
+            width: max-content;
+        }
+
+        .credentials-track span {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            opacity: 0.7;
+        }
+
+        .credentials-track .dot {
+            opacity: 0.3;
+        }
+
+        @keyframes scroll-ribbon {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       PROJECTS
+    ═══════════════════════════════════════════════════════ */
+        .projects h2 {
+            font-family: var(--font-sans);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .projects h2 .accent {
+            color: var(--blue);
+            font-style: italic;
+        }
+
+        .projects .section-sub {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--stone-500);
+            font-size: 1.15rem;
+            margin-bottom: 48px;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        .bento-grid .card.full {
+            grid-column: 1 / -1;
+        }
+
+        .card {
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            background: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 6px 6px 0px 0px rgba(28, 25, 23, 1);
+        }
+
+        .window-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: var(--bg-section);
+            border-bottom: var(--border);
+        }
+
+        .window-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .window-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .window-dots .dot-red {
+            background: #ef4444;
+        }
+
+        .window-dots .dot-yellow {
+            background: #f59e0b;
+        }
+
+        .window-dots .dot-green {
+            background: #22c55e;
+        }
+
+        .window-tag {
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--stone-500);
+        }
+
+        .card-preview {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-preview.bg-teal {
+            background: linear-gradient(135deg, #042f2e, #134e4a);
+        }
+
+        .card-preview.bg-blue {
+            background: linear-gradient(135deg, #1e1b4b, #312e81);
+        }
+
+        .card-preview.bg-rose {
+            background: linear-gradient(135deg, #4c0519, #881337);
+        }
+
+        .card-preview.bg-orange {
+            background: linear-gradient(135deg, #431407, #7c2d12);
+        }
+
+        .card-preview.bg-purple {
+            background: linear-gradient(135deg, #3b0764, #581c87);
+        }
+
+        .card-preview.bg-green {
+            background: linear-gradient(135deg, #052e16, #14532d);
+        }
+
+        .card-preview.bg-slate {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+        }
+
+        .card-preview .preview-icon {
+            font-size: 4rem;
+            opacity: 0.9;
+        }
+
+        .card-preview .preview-title {
+            color: white;
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 0 24px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-preview .preview-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-preview .preview-badge {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.05em;
+        }
+
+        .card-body {
+            padding: 24px 28px 28px;
+        }
+
+        .card-body h3 {
+            font-family: var(--font-sans);
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .card-body p {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            color: var(--stone-700);
+            line-height: 1.65;
+            margin-bottom: 20px;
+        }
+
+        .card-body .btn {
+            font-size: 0.9rem;
+            padding: 10px 20px;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       VALUES
+    ═══════════════════════════════════════════════════════ */
+        .values {
+            background: var(--bg-section);
+        }
+
+        .values h2 {
+            font-family: var(--font-sans);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 40px;
+        }
+
+        .values h2 .accent {
+            color: var(--orange);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .value-card {
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            background: white;
+            padding: 28px;
+            transition: transform 0.15s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .value-card .emoji {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .value-card h3 {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .value-card p {
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            color: var(--stone-700);
+            line-height: 1.55;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════ */
+        footer {
+            text-align: center;
+            padding: 60px 24px 40px;
+            border-top: var(--border);
+        }
+
+        footer h2 {
+            font-family: var(--font-sans);
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+
+        footer h2 .accent {
+            color: var(--teal);
+            font-style: italic;
+        }
+
+        footer p {
+            font-family: var(--font-serif);
+            color: var(--stone-500);
+            font-size: 1rem;
+            margin-bottom: 28px;
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        footer .copyright {
+            font-size: 0.85rem;
+            color: var(--stone-500);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       SCROLL REVEAL
+    ═══════════════════════════════════════════════════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════════════════ */
+        @media (max-width: 900px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bento-grid .card.full {
+                grid-column: auto;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .card-preview {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating Confetti Dots -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <!-- ═══════════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════════ -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">Nursing meets AI 🩺</div>
+            <h1>Hi, I'm <span class="gradient-name">Lincoln</span>.</h1>
+            <p class="hero-sub">
+                A multi-award-winning <strong>Registered Learning Disability Nurse</strong>
+                &amp; <strong>Practice Educator</strong> who believes nurses
+                should be <em>building</em> the technology they use — not just
+                waiting for someone else to build it for them.
+            </p>
+            <p class="hero-handle">
+                I'm <strong>NurseCitizenDeveloper</strong> pretty much everywhere on the internet.
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                    See what I've shipped &nbsp;→
+                </a>
+                <a href="https://github.com/Clinical-Quality-Artifical-Intelligence" target="_blank"
+                    class="btn btn-outline btn-icon" title="GitHub">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/lincolngombedza/" target="_blank" class="btn btn-outline btn-icon"
+                    title="LinkedIn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                </a>
+                <a href="https://huggingface.co/NurseCitizenDeveloper" target="_blank" class="btn btn-outline btn-icon"
+                    title="Hugging Face">
+                    🤗
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ═══════════════════════════════════════════════════════
+       CREDENTIALS RIBBON
+  ═══════════════════════════════════════════════════════ -->
+    <div class="credentials">
+        <div class="credentials-track">
+            <span>BMJ Future Health Committee</span>
+            <span class="dot">●</span>
+            <span>Nursing Now Challenge — European Hub Lead</span>
+            <span class="dot">●</span>
+            <span>Sigma Theta Tau (Phi Mu Chapter)</span>
+            <span class="dot">●</span>
+            <span>CNO Digital Strategy Working Group — Co-Chair</span>
+            <span class="dot">●</span>
+            <span>NHS Digital Shared Decision-Making Council</span>
+            <span class="dot">●</span>
+            <span>Foundation of Nursing Studies</span>
+            <span class="dot">●</span>
+            <span>75 Faces of Keele — Rising Leader</span>
+            <span class="dot">●</span>
+            <span>Florence Nightingale Foundation</span>
+            <span class="dot">●</span>
+            <span>Centre for Population Health — Digital Transformation</span>
+            <span class="dot">●</span>
+            <span>CHIME International</span>
+            <span class="dot">●</span>
+            <span>WHO Collaborator</span>
+            <span class="dot">●</span>
+            <!-- Duplicate for seamless loop -->
+            <span>BMJ Future Health Committee</span>
+            <span class="dot">●</span>
+            <span>Nursing Now Challenge — European Hub Lead</span>
+            <span class="dot">●</span>
+            <span>Sigma Theta Tau (Phi Mu Chapter)</span>
+            <span class="dot">●</span>
+            <span>CNO Digital Strategy Working Group — Co-Chair</span>
+            <span class="dot">●</span>
+            <span>NHS Digital Shared Decision-Making Council</span>
+            <span class="dot">●</span>
+            <span>Foundation of Nursing Studies</span>
+            <span class="dot">●</span>
+            <span>75 Faces of Keele — Rising Leader</span>
+            <span class="dot">●</span>
+            <span>Florence Nightingale Foundation</span>
+            <span class="dot">●</span>
+            <span>Centre for Population Health — Digital Transformation</span>
+            <span class="dot">●</span>
+            <span>CHIME International</span>
+            <span class="dot">●</span>
+            <span>WHO Collaborator</span>
+            <span class="dot">●</span>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════════════════════ -->
+    <section class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="reveal">
+                    <h2>The <span class="accent">story</span></h2>
+                    <div class="about-text">
+                        <p>
+                            I started my career on the ward, not in a lab. As a
+                            <strong style="text-decoration:underline; text-underline-offset:3px;">Learning Disability
+                                Nurse</strong>,
+                            I saw first-hand how the right technology can transform
+                            <span class="kw-purple">patient outcomes</span> — and how
+                            the wrong technology gets ignored in a drawer. That gap between
+                            what clinicians need and what developers build became my
+                            <span class="kw-orange">obsession</span>.
+                        </p>
+                        <p>
+                            During COVID-19, I led the deployment of
+                            <span class="kw-teal">telehealth solutions</span> that reached
+                            over <strong>10,000 patients</strong>, using
+                            <span class="code-tag">AI-powered</span> predictive analytics
+                            to keep vulnerable people safe at home. That experience
+                            convinced me that nurses shouldn't just
+                            <em>use</em> technology — they should
+                            <span class="highlight-box">build it themselves</span>.
+                        </p>
+                        <p>
+                            So I coined the term <span class="kw-blue">Nurse Citizen Developer</span>
+                            — the idea that frontline clinicians can create their own
+                            digital tools without a CS degree. I co-chaired the
+                            <span class="kw-green">Chief Nursing Officer's Digital Strategy Working Group</span>,
+                            serve on the <span class="kw-rose">BMJ Future Health Committee</span>,
+                            and lead the European Hub for the
+                            <strong>Nursing Now Challenge</strong>. Now I spend my evenings
+                            fine-tuning <span class="code-tag">LLMs</span> and building
+                            open-source clinical AI that any nurse can fork.
+                        </p>
+                    </div>
+                    <p class="about-quote">
+                        ★ Recognised as a Rising Leader in Keele University's "75 Faces of Keele" and featured
+                        in the Florence Nightingale Foundation's 90th anniversary celebrations.
+                    </p>
+                </div>
+                <div class="about-image-card reveal">
+                    <img src="lincoln.jpg"
+                        alt="Lincoln Gombedza — Registered Learning Disability Nurse and Practice Educator" />
+                    <div class="caption">RNLD · Practice Educator · Citizen Developer</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+       PROJECTS
+  ═══════════════════════════════════════════════════════ -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="reveal">Things I've <span class="accent">Shipped</span></h2>
+            <p class="section-sub reveal">Open-source clinical AI, built from the ward up.</p>
+
+            <div class="bento-grid">
+
+                <!-- NurseLex-Match -->
+                <div class="card reveal">
+                    <div class="window-bar">
+                        <div class="window-dots">
+                            <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+                        </div>
+                        <span class="window-tag">Clinical Search</span>
+                    </div>
+                    <div class="card-preview bg-teal">
+                        <div class="preview-stack">
+                            <div class="preview-icon">🔍</div>
+                            <div class="preview-title">NurseLex-Match</div>
+                            <div class="preview-badge">Perplexity Embeddings · 7,500+ cases</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3>NurseLex-Match</h3>
+                        <p>
+                            Describe a patient presentation and instantly retrieve the most
+                            relevant historical cases from thousands of clinical vignettes —
+                            or search UK nursing legislation semantically.
+                            Powered by Perplexity embeddings with cosine similarity ranking.
+                        </p>
+                        <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/NurseLex-Match" target="_blank"
+                            class="btn btn-outline">
+                            Try it live &nbsp;→
+                        </a>
+                    </div>
+                </div>
+
+                <!-- NurseSim Triage -->
+                <div class="card reveal">
+                    <div class="window-bar">
+                        <div class="window-dots">
+                            <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+                        </div>
+                        <span class="window-tag">Simulation</span>
+                    </div>
+                    <div class="card-preview bg-rose">
+                        <div class="preview-stack">
+                            <div class="preview-icon">🏥</div>
+                            <div class="preview-title">NurseSim Triage</div>
+                            <div class="preview-badge">Manchester Triage System</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3>NurseSim Triage</h3>
+                        <p>
+                            Practice clinical decision-making with AI-generated patient
+                            scenarios grounded in the Manchester Triage System.
+                            Get scored against validated clinical pathways and
+                            compete on the global leaderboard.
+                        </p>
+                        <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/NurseSim-Triage-Demo"
+                            target="_blank" class="btn btn-outline">
+                            Try it live &nbsp;→
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Open Nursing Core IG (full width) -->
+                <div class="card full reveal">
+                    <div class="window-bar">
+                        <div class="window-dots">
+                            <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+                        </div>
+                        <span class="window-tag">Interoperability</span>
+                    </div>
+                    <div class="card-preview bg-blue" style="height:220px;">
+                        <div class="preview-stack">
+                            <div class="preview-icon">🏗️</div>
+                            <div class="preview-title">Open Nursing Core IG</div>
+                            <div class="preview-badge">FHIR · HL7 · openEHR</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3>Open Nursing Core Implementation Guide</h3>
+                        <p>
+                            The first open-source FHIR Implementation Guide designed by a
+                            frontline nurse. Defines standardised data structures for nursing
+                            assessments, care plans, and clinical observations — so nursing
+                            data finally speaks the same language across systems.
+                        </p>
+                        <a href="#" class="btn btn-outline">
+                            View the IG &nbsp;→
+                        </a>
+                    </div>
+                </div>
+
+                <!-- NurseGemma -->
+                <div class="card reveal">
+                    <div class="window-bar">
+                        <div class="window-dots">
+                            <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+                        </div>
+                        <span class="window-tag">Fine-tuned LLM</span>
+                    </div>
+                    <div class="card-preview bg-purple">
+                        <div class="preview-stack">
+                            <div class="preview-icon">🧠</div>
+                            <div class="preview-title">NurseGemma</div>
+                            <div class="preview-badge">Gemma 2B · LoRA · NurseReason Dataset</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3>NurseGemma</h3>
+                        <p>
+                            A fine-tuned Gemma 2B model trained on the NurseReason dataset
+                            to generate structured clinical case studies with diagnostics,
+                            medication reasoning, and management plans.
+                            Open-weight and free to use.
+                        </p>
+                        <a href="https://huggingface.co/NurseCitizenDeveloper/NurseGemma-2B-Merged" target="_blank"
+                            class="btn btn-outline">
+                            View the model &nbsp;→
+                        </a>
+                    </div>
+                </div>
+
+                <!-- SIMBOTI -->
+                <div class="card reveal">
+                    <div class="window-bar">
+                        <div class="window-dots">
+                            <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+                        </div>
+                        <span class="window-tag">Multimodal</span>
+                    </div>
+                    <div class="card-preview bg-orange">
+                        <div class="preview-stack">
+                            <div class="preview-icon">🌍</div>
+                            <div class="preview-title">SIMBOTI Live</div>
+                            <div class="preview-badge">TranslateGemma · Speech · Vision</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3>SIMBOTI Live Translator</h3>
+                        <p>
+                            A multimodal clinical translation system that handles speech,
+                            text, images, and video. Built to help healthcare workers
+                            communicate clearly with patients across language barriers —
+                            because every patient deserves to understand their care.
+                        </p>
+                        <a href="#" class="btn btn-outline">
+                            Coming soon &nbsp;→
+                        </a>
+                    </div>
+                </div>
+
+                <!-- EWAAST -->
+                <div class="card reveal">
+                    <div class="window-bar">
+                        <div class="window-dots">
+                            <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+                        </div>
+                        <span class="window-tag">Health Equity</span>
+                    </div>
+                    <div class="card-preview bg-green">
+                        <div class="preview-stack">
+                            <div class="preview-icon">⚖️</div>
+                            <div class="preview-title">EWAAST</div>
+                            <div class="preview-badge">MedGemma · Monk Skin Tone Scale</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3>EWAAST — Equiwound Assessment</h3>
+                        <p>
+                            An equitable wound assessment tool built on MedGemma 1.5 and
+                            calibrated with the Monk Skin Tone scale. Ensures AI-assisted
+                            clinical triage works accurately across all skin tones — because
+                            clinical AI that only works for some patients isn't clinical AI.
+                        </p>
+                        <a href="#" class="btn btn-outline">
+                            View the project &nbsp;→
+                        </a>
+                    </div>
+                </div>
+
+                <!-- NurseLex 3D -->
+                <div class="card reveal">
+                    <div class="window-bar">
+                        <div class="window-dots">
+                            <span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span>
+                        </div>
+                        <span class="window-tag">Experiment</span>
+                    </div>
+                    <div class="card-preview bg-slate">
+                        <div class="preview-stack">
+                            <div class="preview-icon">🎮</div>
+                            <div class="preview-title">3D Legislation Browser</div>
+                            <div class="preview-badge">Three.js · Transformers.js</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3>NurseLex 3D Browser</h3>
+                        <p>
+                            A spinning 3D carousel that lets you explore UK nursing
+                            legislation in three dimensions. Uses client-side ML
+                            via Transformers.js for real-time semantic search
+                            entirely in the browser. Why? Because I could.
+                        </p>
+                        <a href="#" class="btn btn-outline">
+                            Explore &nbsp;→
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+       VALUES
+  ═══════════════════════════════════════════════════════ -->
+    <section class="values">
+        <div class="container">
+            <h2 class="reveal">What <span class="accent">drives</span> me</h2>
+            <div class="values-grid">
+                <div class="value-card reveal">
+                    <div class="emoji">🏥</div>
+                    <h3>Person-Centred Care</h3>
+                    <p>Technology should amplify the human connection in nursing, not replace it.
+                        Every tool I build starts with the patient experience and the clinician's workflow.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="emoji">🌍</div>
+                    <h3>Health Equity</h3>
+                    <p>Clinical AI must work for everyone — across skin tones, languages, and settings.
+                        If it doesn't work for the most marginalised, it doesn't work.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="emoji">📖</div>
+                    <h3>Open Source</h3>
+                    <p>All my tools, datasets, and models are open. Nursing innovation shouldn't be
+                        locked behind corporate paywalls. If I built it, you can fork it.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="emoji">🧩</div>
+                    <h3>Citizen Development</h3>
+                    <p>Nurses don't need CS degrees to build powerful tools. Low-code platforms,
+                        AI copilots, and open APIs are democratising who gets to innovate.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="emoji">🛡️</div>
+                    <h3>Clinical Safety</h3>
+                    <p>Every AI tool I ship includes guardrails. No hallucinated dosages,
+                        no unsupervised clinical decisions. Safety is a feature, not a constraint.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="emoji">🎓</div>
+                    <h3>Practice Education</h3>
+                    <p>I'm a Practice Educator because I believe the best way to transform care
+                        is to empower the next generation of nurses with the right tools and confidence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════ -->
+    <footer>
+        <div class="container">
+            <h2 class="reveal">Let's <span class="accent">connect</span>.</h2>
+            <p class="reveal">Collaborations, speaking, or just a good conversation about nursing and AI.</p>
+            <div class="reveal" style="margin-bottom:28px;">
+                <a href="https://calendly.com/clinyqai/free-discovery-call-20-mins?month=2026-03" target="_blank"
+                    class="btn btn-primary" style="font-size:1.05rem; padding:16px 32px;">
+                    📅 Book a Discovery Call
+                </a>
+            </div>
+            <div class="footer-links reveal">
+                <a href="https://github.com/Clinical-Quality-Artifical-Intelligence" target="_blank"
+                    class="btn btn-outline" style="font-size:0.9rem; padding:10px 20px;">GitHub</a>
+                <a href="https://huggingface.co/NurseCitizenDeveloper" target="_blank" class="btn btn-outline"
+                    style="font-size:0.9rem; padding:10px 20px;">Hugging Face</a>
+                <a href="https://www.linkedin.com/in/lincolngombedza/" target="_blank" class="btn btn-outline"
+                    style="font-size:0.9rem; padding:10px 20px;">LinkedIn</a>
+            </div>
+            <p class="copyright">© 2026 Lincoln Gombedza · Nurse Citizen Developer</p>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════════════════════ -->
+    <script>
+        // Floating Confetti Dots
+        (function () {
+            const c = document.getElementById('confetti');
+            const colors = ['#ef4444', '#f59e0b', '#22c55e', '#2563eb', '#9333ea', '#ec4899', '#0d9488'];
+            for (let i = 0; i < 30; i++) {
+                const d = document.createElement('div');
+                d.className = 'confetti-dot';
+                d.style.left = Math.random() * 100 + '%';
+                d.style.top = Math.random() * 100 + '%';
+                d.style.background = colors[Math.floor(Math.random() * colors.length)];
+                d.style.animationDelay = (Math.random() * 10) + 's';
+                d.style.animationDuration = (10 + Math.random() * 10) + 's';
+                const s = (5 + Math.random() * 6) + 'px';
+                d.style.width = s; d.style.height = s;
+                c.appendChild(d);
+            }
+        })();
+
+        // Scroll Reveal
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    </script>
+
+</body>
+
+</html>

@@ -14,6 +14,8 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Lincoln Gombedza — Nurse Citizen Developer" />
     <meta name="twitter:description" content="Registered Learning Disability Nurse · CNO Digital Strategy Co-Chair · WHO Collaborator · Open-source clinical AI" />
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -70,6 +72,134 @@
             color: var(--stone-800);
             line-height: 1.6;
             overflow-x: hidden;
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       STICKY NAV BAR
+    ═══════════════════════════════════════════════════════ */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: white;
+            border-bottom: 2px solid #1c1917;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .site-nav.scrolled {
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--stone-800);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--stone-700);
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: background 0.15s ease, color 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            background: var(--bg-section);
+            color: var(--stone-800);
+        }
+
+        /* Hamburger — pure CSS checkbox trick */
+        .nav-hamburger-label {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+            padding: 4px;
+        }
+
+        .nav-hamburger-label span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--stone-800);
+            border-radius: 2px;
+            transition: all 0.25s ease;
+        }
+
+        #nav-toggle {
+            display: none;
+        }
+
+        @media (max-width: 780px) {
+            .nav-hamburger-label {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                background: white;
+                border-bottom: 2px solid var(--stone-800);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 12px 0;
+            }
+
+            .nav-links a {
+                border-radius: 0;
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+
+            #nav-toggle:checked ~ .nav-inner .nav-links {
+                display: flex;
+            }
+
+            #nav-toggle:checked ~ .nav-inner .nav-hamburger-label span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            #nav-toggle:checked ~ .nav-inner .nav-hamburger-label span:nth-child(2) {
+                opacity: 0;
+            }
+
+            #nav-toggle:checked ~ .nav-inner .nav-hamburger-label span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
         }
 
         /* ═══════════════════════════════════════════════════════
@@ -134,12 +264,30 @@
        HERO
     ═══════════════════════════════════════════════════════ */
         .hero {
-            min-height: 90vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            text-align: center;
-            padding: 120px 0 80px;
+            padding-top: 72px;
+            padding-bottom: 80px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .hero-content {
+            text-align: left;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
         }
 
         .hero-badge {
@@ -148,11 +296,14 @@
             border: var(--border);
             border-radius: 999px;
             padding: 6px 20px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 600;
             box-shadow: var(--shadow-sm);
-            margin-bottom: 32px;
             animation: wave-badge 2s ease-in-out infinite;
+        }
+
+        .hero-badge.badge-blue {
+            background: #dbeafe;
         }
 
         @keyframes wave-badge {
@@ -189,10 +340,10 @@
 
         .hero-sub {
             font-family: var(--font-serif);
-            font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
             color: var(--stone-700);
-            max-width: 720px;
-            margin: 0 auto 12px;
+            max-width: 600px;
+            margin: 0 0 12px;
             line-height: 1.6;
         }
 
@@ -219,9 +370,59 @@
         .hero-actions {
             display: flex;
             align-items: center;
-            justify-content: center;
             gap: 16px;
             flex-wrap: wrap;
+        }
+
+        /* Hero Photo */
+        .hero-photo {
+            flex-shrink: 0;
+        }
+
+        .hero-photo img {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 4px solid #1c1917;
+            box-shadow: 8px 8px 0 #1c1917;
+            display: block;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                text-align: center;
+                order: 2;
+            }
+
+            .hero-photo {
+                order: 1;
+                display: flex;
+                justify-content: center;
+            }
+
+            .hero-photo img {
+                width: 220px;
+                height: 220px;
+            }
+
+            .hero-badges {
+                justify-content: center;
+            }
+
+            .hero-sub {
+                margin: 0 auto 12px;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
         }
 
         /* ═══════════════════════════════════════════════════════
@@ -369,6 +570,18 @@
             margin-bottom: 20px;
         }
 
+        /* Pull Quote */
+        .pull-quote {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-style: italic;
+            border-left: 5px solid var(--teal);
+            padding-left: 20px;
+            margin: 24px 0;
+            color: #44403c;
+            line-height: 1.5;
+        }
+
         .about-quote {
             font-family: var(--font-serif);
             font-style: italic;
@@ -442,6 +655,53 @@
                 transform: translateX(-50%);
             }
         }
+
+        /* ═══════════════════════════════════════════════════════
+       AS FEATURED IN STRIP
+    ═══════════════════════════════════════════════════════ */
+        .featured-in {
+            background: white;
+            padding: 40px 0;
+        }
+
+        .featured-in-title {
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--stone-500);
+            text-align: center;
+            margin-bottom: 32px;
+            font-variant: small-caps;
+        }
+
+        .featured-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .featured-badge {
+            border: 2px solid currentColor;
+            border-radius: 999px;
+            padding: 8px 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            font-family: var(--font-sans);
+            text-decoration: none;
+            transition: opacity 0.15s ease;
+        }
+
+        .featured-badge:hover { opacity: 0.75; }
+        .featured-badge.fb-red    { color: #dc2626; }
+        .featured-badge.fb-purple { color: #7c3aed; }
+        .featured-badge.fb-blue   { color: #2563eb; }
+        .featured-badge.fb-teal   { color: #0f766e; }
+        .featured-badge.fb-green  { color: #15803d; }
+        .featured-badge.fb-orange { color: #ea580c; }
+        .featured-badge.fb-dark   { color: #374151; }
+        .featured-badge.fb-rose   { color: #be185d; }
 
         /* ═══════════════════════════════════════════════════════
        PROJECTS
@@ -723,6 +983,45 @@
             color: var(--stone-500);
         }
 
+        .footer-tagline {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+            color: var(--stone-500);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .footer-social-links {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .footer-social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--stone-800);
+            text-decoration: none;
+            border: 2px solid var(--stone-800);
+            border-radius: 8px;
+            padding: 8px 16px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.15s ease;
+        }
+
+        .footer-social-links a:hover {
+            background: var(--stone-800);
+            color: white;
+            transform: translate(-1px, -1px);
+        }
+
         /* ═══════════════════════════════════════════════════════
        SCROLL REVEAL
     ═══════════════════════════════════════════════════════ */
@@ -735,6 +1034,32 @@
         .reveal.visible {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       SCROLL TO TOP
+    ═══════════════════════════════════════════════════════ */
+        #scroll-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 48px;
+            height: 48px;
+            background: #1c1917;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            line-height: 1;
+        }
+
+        #scroll-top:hover {
+            background: var(--stone-700);
         }
 
         /* ═══════════════════════════════════════════════════════
@@ -796,6 +1121,12 @@
             padding: 20px;
             border: 1px solid rgba(255,255,255,0.1);
             border-radius: var(--radius-sm);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
         }
 
         .stat-number {
@@ -1001,7 +1332,7 @@
         }
 
         /* ═══════════════════════════════════════════════════════
-       SPEAKING SECTION
+       SPEAKING SECTION — Timeline style
     ═══════════════════════════════════════════════════════ */
         .speaking {
             background: var(--bg-section);
@@ -1025,13 +1356,23 @@
             margin-bottom: 48px;
         }
 
-        .speaking-list {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
+        .speaking-timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .speaking-timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--stone-300);
         }
 
         .speaking-item {
+            position: relative;
             display: flex;
             gap: 20px;
             align-items: flex-start;
@@ -1040,6 +1381,20 @@
             border-radius: var(--radius-sm);
             box-shadow: var(--shadow-sm);
             padding: 22px 24px;
+            margin-bottom: 20px;
+        }
+
+        .speaking-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 28px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #1c1917;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--stone-300);
         }
 
         .speaking-item .s-icon {
@@ -1071,13 +1426,30 @@
 
         .speaking-item .s-year {
             font-family: 'Courier New', monospace;
-            font-size: 0.75rem;
-            color: var(--stone-500);
-            margin-top: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-top: 8px;
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 4px;
+        }
+
+        .s-year.year-2025 {
+            background: #dbeafe;
+            color: #1d4ed8;
+            border: 1px solid #93c5fd;
+        }
+
+        .s-year.year-2023 {
+            background: var(--stone-200);
+            color: var(--stone-700);
+            border: 1px solid var(--stone-300);
         }
 
         @media (max-width: 700px) {
-            .speaking-list { grid-template-columns: 1fr; }
+            .speaking-timeline {
+                padding-left: 28px;
+            }
         }
 
         /* ═══════════════════════════════════════════════════════
@@ -1140,6 +1512,27 @@
 
 <body>
 
+    <!-- ═══════════════════════════════════════════════════════
+       STICKY NAV BAR
+  ═══════════════════════════════════════════════════════ -->
+    <input type="checkbox" id="nav-toggle" />
+    <nav class="site-nav" id="site-nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-brand">🩺 Lincoln Gombedza</a>
+            <label class="nav-hamburger-label" for="nav-toggle">
+                <span></span><span></span><span></span>
+            </label>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#student-tools">Student Tools</a></li>
+                <li><a href="#speaking">Speaking</a></li>
+                <li><a href="#connect">Connect</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <!-- Floating Confetti Dots -->
     <div class="confetti-container" id="confetti"></div>
 
@@ -1148,39 +1541,49 @@
   ═══════════════════════════════════════════════════════ -->
     <section class="hero">
         <div class="container">
-            <div class="hero-badge">CNO Digital Strategy Co-Chair · WHO Collaborator 🏥</div>
-            <h1>Hi, I'm <span class="gradient-name">Lincoln</span>.</h1>
-            <p class="hero-sub">
-                A multi-award-winning <strong>Registered Learning Disability Nurse</strong>
-                &amp; <strong>Practice Educator</strong> who believes nurses
-                should be <em>building</em> the technology they use — not just
-                waiting for someone else to build it for them.
-            </p>
-            <p class="hero-handle">
-                I'm <strong>NurseCitizenDeveloper</strong> pretty much everywhere on the internet.
-            </p>
-            <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary">
-                    See what I've shipped &nbsp;→
-                </a>
-                <a href="https://github.com/Clinical-Quality-Artifical-Intelligence" target="_blank"
-                    class="btn btn-outline btn-icon" title="GitHub">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                </a>
-                <a href="https://www.linkedin.com/in/lincolngombedza/" target="_blank" class="btn btn-outline btn-icon"
-                    title="LinkedIn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                    </svg>
-                </a>
-                <a href="https://huggingface.co/NurseCitizenDeveloper" target="_blank" class="btn btn-outline btn-icon"
-                    title="Hugging Face">
-                    🤗
-                </a>
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badges">
+                        <span class="hero-badge">CNO Digital Co-Chair 🏛️</span>
+                        <span class="hero-badge badge-blue">WHO Collaborator 🌐</span>
+                    </div>
+                    <h1>Hi, I'm <span class="gradient-name">Lincoln</span>.</h1>
+                    <p class="hero-sub">
+                        A multi-award-winning <strong>Registered Learning Disability Nurse</strong>
+                        &amp; <strong>Practice Educator</strong> who believes nurses
+                        should be <em>building</em> the technology they use — not just
+                        waiting for someone else to build it for them.
+                    </p>
+                    <p class="hero-handle">
+                        I'm <strong>NurseCitizenDeveloper</strong> pretty much everywhere on the internet.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            See what I've shipped &nbsp;→
+                        </a>
+                        <a href="https://github.com/Clinical-Quality-Artifical-Intelligence" target="_blank"
+                            class="btn btn-outline btn-icon" title="GitHub">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/lincolngombedza/" target="_blank" class="btn btn-outline btn-icon"
+                            title="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </a>
+                        <a href="https://huggingface.co/NurseCitizenDeveloper" target="_blank" class="btn btn-outline btn-icon"
+                            title="Hugging Face">
+                            🤗
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-photo">
+                    <img src="lincoln.jpg" alt="Lincoln Gombedza" />
+                </div>
             </div>
         </div>
     </section>
@@ -1192,18 +1595,22 @@
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-item reveal">
+                    <span class="stat-icon">🏥</span>
                     <div class="stat-number">10,000+</div>
                     <div class="stat-label">Patients reached via telehealth</div>
                 </div>
                 <div class="stat-item reveal">
+                    <span class="stat-icon">💻</span>
                     <div class="stat-number">14+</div>
                     <div class="stat-label">Open-source tools shipped</div>
                 </div>
                 <div class="stat-item reveal">
+                    <span class="stat-icon">🏛️</span>
                     <div class="stat-number">2025</div>
                     <div class="stat-label">House of Lords speaker</div>
                 </div>
                 <div class="stat-item reveal">
+                    <span class="stat-icon">🌐</span>
                     <div class="stat-number">WHO</div>
                     <div class="stat-label">Symposium representative, UK</div>
                 </div>
@@ -1212,6 +1619,25 @@
     </div>
 
     <hr class="divider" />
+
+    <!-- ═══════════════════════════════════════════════════════
+       AS FEATURED IN STRIP
+  ═══════════════════════════════════════════════════════ -->
+    <div class="featured-in">
+        <div class="container">
+            <p class="featured-in-title">Recognised &amp; Featured In</p>
+            <div class="featured-badges">
+                <span class="featured-badge fb-red">BMJ Future Health</span>
+                <span class="featured-badge fb-purple">Florence Nightingale Foundation</span>
+                <span class="featured-badge fb-blue">WHO</span>
+                <span class="featured-badge fb-teal">NHS England</span>
+                <span class="featured-badge fb-green">Keele University</span>
+                <span class="featured-badge fb-orange">Nursing Now</span>
+                <span class="featured-badge fb-dark">House of Lords</span>
+                <span class="featured-badge fb-rose">Sigma Theta Tau</span>
+            </div>
+        </div>
+    </div>
 
     <!-- ═══════════════════════════════════════════════════════
        CREDENTIALS RIBBON
@@ -1269,11 +1695,12 @@
     <!-- ═══════════════════════════════════════════════════════
        ABOUT
   ═══════════════════════════════════════════════════════ -->
-    <section class="about">
+    <section class="about" id="about">
         <div class="container">
             <div class="about-grid">
                 <div class="reveal">
                     <h2>The <span class="accent">story</span></h2>
+                    <blockquote class="pull-quote">"Nurses shouldn't just use technology — they should build it themselves."</blockquote>
                     <div class="about-text">
                         <p>
                             I started my career on the ward, not in a lab. As a
@@ -1326,13 +1753,13 @@
     <!-- ═══════════════════════════════════════════════════════
        LEADERSHIP & RECOGNITION
   ═══════════════════════════════════════════════════════ -->
-    <section class="leadership">
+    <section class="leadership" id="leadership">
         <div class="container">
             <h2 class="reveal">Policy &amp; <span class="accent">Leadership</span></h2>
             <p class="section-sub reveal">Shaping the future of nursing at the highest levels.</p>
             <div class="leadership-grid">
 
-                <div class="leadership-card reveal">
+                <div class="leadership-card reveal" style="border-left: 5px solid #2563eb;">
                     <div class="l-icon">🏛️</div>
                     <div class="l-tag">Policy · NHS England</div>
                     <h3>Co-Chair, CNO Digital &amp; Technology Working Group</h3>
@@ -1340,7 +1767,7 @@
                     <span class="l-year">2025 · Spring Strategy Launch</span>
                 </div>
 
-                <div class="leadership-card reveal">
+                <div class="leadership-card reveal" style="border-left: 5px solid #16a34a;">
                     <div class="l-icon">🌐</div>
                     <div class="l-tag">International · WHO</div>
                     <h3>UK Representative, WHO Symposium on Workforce Optimisation</h3>
@@ -1348,7 +1775,7 @@
                     <span class="l-year">2025 · Geneva</span>
                 </div>
 
-                <div class="leadership-card reveal">
+                <div class="leadership-card reveal" style="border-left: 5px solid #7c2d12;">
                     <div class="l-icon">🏛️</div>
                     <div class="l-tag">Policy · Parliament</div>
                     <h3>House of Lords Speaker — State of the World's Nursing Report 2025</h3>
@@ -1356,7 +1783,7 @@
                     <span class="l-year">2025 · Westminster</span>
                 </div>
 
-                <div class="leadership-card reveal">
+                <div class="leadership-card reveal" style="border-left: 5px solid #ea580c;">
                     <div class="l-icon">🌍</div>
                     <div class="l-tag">Global · Nursing Now</div>
                     <h3>European Hub Lead, Nursing Now Challengers' Committee</h3>
@@ -1364,7 +1791,7 @@
                     <span class="l-year">Ongoing</span>
                 </div>
 
-                <div class="leadership-card reveal">
+                <div class="leadership-card reveal" style="border-left: 5px solid #e11d48;">
                     <div class="l-icon">📋</div>
                     <div class="l-tag">Clinical · BMJ</div>
                     <h3>BMJ Future Health Committee Member</h3>
@@ -1372,7 +1799,7 @@
                     <span class="l-year">Ongoing</span>
                 </div>
 
-                <div class="leadership-card reveal">
+                <div class="leadership-card reveal" style="border-left: 5px solid #f59e0b;">
                     <div class="l-icon">🏅</div>
                     <div class="l-tag">Recognition · Keele University</div>
                     <h3>Keele Alumni Achievement Award &amp; 75 Faces of Keele</h3>
@@ -1607,13 +2034,13 @@
     <!-- ═══════════════════════════════════════════════════════
        STUDENT NURSE TOOLS
   ═══════════════════════════════════════════════════════ -->
-    <section class="student-tools">
+    <section class="student-tools" id="student-tools">
         <div class="container">
             <h2 class="reveal">Tools for <span class="accent">Student Nurses</span></h2>
             <p class="section-sub reveal">Free, open-source apps built for nursing education — no login, no cost, no data collected.</p>
             <div class="tools-grid">
 
-                <div class="tool-card reveal">
+                <div class="tool-card reveal" style="border-top: 4px solid #2563eb;">
                     <div class="t-icon">📚</div>
                     <div class="t-tag">Evidence-Based Practice</div>
                     <h3>EBP Research Tool</h3>
@@ -1621,7 +2048,7 @@
                     <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/nursing-ebp-tool" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
                 </div>
 
-                <div class="tool-card reveal">
+                <div class="tool-card reveal" style="border-top: 4px solid #9333ea;">
                     <div class="t-icon">💊</div>
                     <div class="t-tag">Pharmacology</div>
                     <h3>Drug Card Generator</h3>
@@ -1629,7 +2056,7 @@
                     <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/nursing-drug-cards" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
                 </div>
 
-                <div class="tool-card reveal">
+                <div class="tool-card reveal" style="border-top: 4px solid #16a34a;">
                     <div class="t-icon">📝</div>
                     <div class="t-tag">NCLEX Preparation</div>
                     <h3>NCLEX Practice Questions</h3>
@@ -1637,7 +2064,7 @@
                     <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/nclex-prep" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
                 </div>
 
-                <div class="tool-card reveal">
+                <div class="tool-card reveal" style="border-top: 4px solid #e11d48;">
                     <div class="t-icon">⚠️</div>
                     <div class="t-tag">Patient Safety</div>
                     <h3>Medication Safety Checker</h3>
@@ -1645,7 +2072,7 @@
                     <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/medication-safety" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
                 </div>
 
-                <div class="tool-card reveal">
+                <div class="tool-card reveal" style="border-top: 4px solid #ea580c;">
                     <div class="t-icon">🏥</div>
                     <div class="t-tag">Clinical Reasoning</div>
                     <h3>Case Study Builder</h3>
@@ -1653,7 +2080,7 @@
                     <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/nursing-case-studies" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
                 </div>
 
-                <div class="tool-card reveal">
+                <div class="tool-card reveal" style="border-top: 4px solid #0d9488;">
                     <div class="t-icon">🩹</div>
                     <div class="t-tag">Skin &amp; Wound Care</div>
                     <h3>Wound Assessment Tool</h3>
@@ -1661,7 +2088,7 @@
                     <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/nursing-wound-assessment" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
                 </div>
 
-                <div class="tool-card reveal">
+                <div class="tool-card reveal" style="border-top: 4px solid #f59e0b;">
                     <div class="t-icon">✍️</div>
                     <div class="t-tag">Academic Writing · BYOK</div>
                     <h3>AI Research &amp; Academic Writer</h3>
@@ -1676,11 +2103,11 @@
     <!-- ═══════════════════════════════════════════════════════
        SPEAKING
   ═══════════════════════════════════════════════════════ -->
-    <section class="speaking">
+    <section class="speaking" id="speaking">
         <div class="container">
             <h2 class="reveal">Speaking &amp; <span class="accent">Appearances</span></h2>
             <p class="section-sub reveal">From the ward to the world stage.</p>
-            <div class="speaking-list">
+            <div class="speaking-timeline">
 
                 <div class="speaking-item reveal">
                     <div class="s-icon">🏛️</div>
@@ -1688,7 +2115,7 @@
                         <div class="s-venue">Parliament · London</div>
                         <h3>House of Lords — State of the World's Nursing Report 2025</h3>
                         <p>Called for bold, urgent action to strengthen and elevate the nursing profession globally at this landmark parliamentary launch.</p>
-                        <div class="s-year">2025</div>
+                        <span class="s-year year-2025">2025</span>
                     </div>
                 </div>
 
@@ -1698,7 +2125,7 @@
                         <div class="s-venue">WHO · International</div>
                         <h3>WHO Symposium on Workforce Optimisation</h3>
                         <p>Presented his vision for AI-enabled nursing teams and citizen-led healthcare innovation as the UK representative.</p>
-                        <div class="s-year">2025</div>
+                        <span class="s-year year-2025">2025</span>
                     </div>
                 </div>
 
@@ -1708,7 +2135,7 @@
                         <div class="s-venue">Digital Rewired · London</div>
                         <h3>Digital Rewired 2023</h3>
                         <p>Spoke on the role of nurse citizen developers in transforming NHS digital capability from the frontline up.</p>
-                        <div class="s-year">2023</div>
+                        <span class="s-year year-2023">2023</span>
                     </div>
                 </div>
 
@@ -1718,7 +2145,7 @@
                         <div class="s-venue">CHIME International</div>
                         <h3>CHIME CIO Summit</h3>
                         <p>Addressed health CIOs on bridging the gap between clinical need and digital development through nurse-led innovation.</p>
-                        <div class="s-year">2023</div>
+                        <span class="s-year year-2023">2023</span>
                     </div>
                 </div>
 
@@ -1776,7 +2203,7 @@
     <!-- ═══════════════════════════════════════════════════════
        CONNECT CTA
   ═══════════════════════════════════════════════════════ -->
-    <section class="connect-cta">
+    <section class="connect-cta" id="connect">
         <div class="container">
             <h2 class="reveal">Let's <span class="accent">connect</span>.</h2>
             <p class="reveal">Collaborations, speaking invitations, or just a good conversation about nursing and AI.</p>
@@ -1802,9 +2229,29 @@
   ═══════════════════════════════════════════════════════ -->
     <footer>
         <div class="container">
+            <p class="footer-tagline">Nurse · Developer · Innovator</p>
+            <div class="footer-social-links">
+                <a href="https://github.com/Clinical-Quality-Artifical-Intelligence" target="_blank">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/lincolngombedza/" target="_blank">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    LinkedIn
+                </a>
+                <a href="https://huggingface.co/NurseCitizenDeveloper" target="_blank">
+                    🤗 HuggingFace
+                </a>
+                <a href="https://calendly.com/clinyqai/free-discovery-call-20-mins" target="_blank">
+                    📅 Calendly
+                </a>
+            </div>
             <p class="copyright">© 2026 Lincoln Gombedza · Nurse Citizen Developer · <a href="https://nursingcitizendevelopment.com" target="_blank" style="color:inherit;">nursingcitizendevelopment.com</a></p>
         </div>
     </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
     <!-- ═══════════════════════════════════════════════════════
        SCRIPTS
@@ -1833,6 +2280,26 @@
             entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
         }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
         document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        // Nav scroll class
+        const nav = document.getElementById('site-nav');
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 10) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scroll-top');
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 400) {
+                scrollTopBtn.style.opacity = '1';
+            } else {
+                scrollTopBtn.style.opacity = '0';
+            }
+        });
     </script>
 
 </body>

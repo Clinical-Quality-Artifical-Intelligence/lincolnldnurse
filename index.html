@@ -6,7 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lincoln Gombedza — Nurse Citizen Developer</title>
     <meta name="description"
-        content="Lincoln Gombedza is a multi-award-winning Registered Learning Disability Nurse, Practice Educator, and Nurse Citizen Developer bridging healthcare and artificial intelligence." />
+        content="Lincoln Gombedza — Co-Chair of the CNO Digital &amp; Technology Working Group, WHO Collaborator, and Nurse Citizen Developer building open-source clinical AI for nursing." />
+    <meta property="og:title" content="Lincoln Gombedza — Nurse Citizen Developer" />
+    <meta property="og:description" content="Co-Chair, CNO Digital &amp; Technology Working Group · WHO Collaborator · Building open-source clinical AI for nursing." />
+    <meta property="og:url" content="https://lincolnldnurse.uk" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lincoln Gombedza — Nurse Citizen Developer" />
+    <meta name="twitter:description" content="Registered Learning Disability Nurse · CNO Digital Strategy Co-Chair · WHO Collaborator · Open-source clinical AI" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -768,6 +775,366 @@
                 height: 200px;
             }
         }
+
+        /* ═══════════════════════════════════════════════════════
+       STATS BAR
+    ═══════════════════════════════════════════════════════ */
+        .stats-bar {
+            background: var(--stone-800);
+            padding: 48px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+
+        .stat-item {
+            color: white;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-sm);
+        }
+
+        .stat-number {
+            font-family: var(--font-sans);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--teal), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            font-family: 'Courier New', monospace;
+        }
+
+        @media (max-width: 700px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       LEADERSHIP SECTION
+    ═══════════════════════════════════════════════════════ */
+        .leadership {
+            background: var(--bg-section);
+        }
+
+        .leadership h2 {
+            font-family: var(--font-sans);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .leadership h2 .accent { color: var(--orange); }
+
+        .leadership .section-sub {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--stone-500);
+            font-size: 1.15rem;
+            margin-bottom: 48px;
+        }
+
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .leadership-card {
+            background: white;
+            border: var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .leadership-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 6px 6px 0px 0px rgba(28, 25, 23, 1);
+        }
+
+        .leadership-card .l-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .leadership-card .l-tag {
+            font-family: 'Courier New', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--stone-500);
+            margin-bottom: 8px;
+        }
+
+        .leadership-card h3 {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .leadership-card p {
+            font-size: 0.92rem;
+            color: var(--stone-700);
+            line-height: 1.6;
+        }
+
+        .leadership-card .l-year {
+            display: inline-block;
+            margin-top: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.78rem;
+            background: var(--yellow);
+            border: 1px solid var(--stone-800);
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            .leadership-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .leadership-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       STUDENT TOOLS SECTION
+    ═══════════════════════════════════════════════════════ */
+        .student-tools {
+            background: white;
+        }
+
+        .student-tools h2 {
+            font-family: var(--font-sans);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .student-tools h2 .accent { color: var(--teal); font-style: italic; }
+
+        .student-tools .section-sub {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--stone-500);
+            font-size: 1.15rem;
+            margin-bottom: 48px;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .tool-card {
+            border: var(--border);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            padding: 24px;
+            background: var(--bg-section);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 4px 4px 0px 0px rgba(28, 25, 23, 1);
+        }
+
+        .tool-card .t-icon { font-size: 1.8rem; margin-bottom: 10px; }
+
+        .tool-card .t-tag {
+            font-family: 'Courier New', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--stone-500);
+            margin-bottom: 6px;
+        }
+
+        .tool-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .tool-card p {
+            font-size: 0.88rem;
+            color: var(--stone-700);
+            line-height: 1.55;
+            flex: 1;
+        }
+
+        .tool-card a {
+            margin-top: 14px;
+            font-size: 0.85rem;
+            padding: 10px 16px;
+        }
+
+        @media (max-width: 900px) {
+            .tools-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .tools-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       SPEAKING SECTION
+    ═══════════════════════════════════════════════════════ */
+        .speaking {
+            background: var(--bg-section);
+        }
+
+        .speaking h2 {
+            font-family: var(--font-sans);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .speaking h2 .accent { color: var(--purple); }
+
+        .speaking .section-sub {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--stone-500);
+            font-size: 1.15rem;
+            margin-bottom: 48px;
+        }
+
+        .speaking-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .speaking-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            background: white;
+            border: var(--border);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            padding: 22px 24px;
+        }
+
+        .speaking-item .s-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .speaking-item .s-content .s-venue {
+            font-family: 'Courier New', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--stone-500);
+            margin-bottom: 4px;
+        }
+
+        .speaking-item .s-content h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .speaking-item .s-content p {
+            font-size: 0.88rem;
+            color: var(--stone-700);
+            line-height: 1.5;
+        }
+
+        .speaking-item .s-year {
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            color: var(--stone-500);
+            margin-top: 6px;
+        }
+
+        @media (max-width: 700px) {
+            .speaking-list { grid-template-columns: 1fr; }
+        }
+
+        /* ═══════════════════════════════════════════════════════
+       CONNECT SECTION (upgraded footer CTA)
+    ═══════════════════════════════════════════════════════ */
+        .connect-cta {
+            background: var(--stone-800);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .connect-cta h2 {
+            font-family: var(--font-sans);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .connect-cta h2 .accent {
+            background: linear-gradient(135deg, var(--teal), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .connect-cta p {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            opacity: 0.75;
+            margin-bottom: 36px;
+        }
+
+        .connect-cta .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--stone-800);
+            border-color: white;
+        }
+
+        .btn-white:hover { background: var(--bg-section); }
+
+        .btn-ghost {
+            background: transparent;
+            color: white;
+            border-color: rgba(255,255,255,0.4);
+            box-shadow: none;
+        }
+
+        .btn-ghost:hover { border-color: white; background: rgba(255,255,255,0.08); }
     </style>
 </head>
 
@@ -781,7 +1148,7 @@
   ═══════════════════════════════════════════════════════ -->
     <section class="hero">
         <div class="container">
-            <div class="hero-badge">Nursing meets AI 🩺</div>
+            <div class="hero-badge">CNO Digital Strategy Co-Chair · WHO Collaborator 🏥</div>
             <h1>Hi, I'm <span class="gradient-name">Lincoln</span>.</h1>
             <p class="hero-sub">
                 A multi-award-winning <strong>Registered Learning Disability Nurse</strong>
@@ -817,6 +1184,32 @@
             </div>
         </div>
     </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+       STATS BAR
+  ═══════════════════════════════════════════════════════ -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Patients reached via telehealth</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number">14+</div>
+                    <div class="stat-label">Open-source tools shipped</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number">2025</div>
+                    <div class="stat-label">House of Lords speaker</div>
+                </div>
+                <div class="stat-item reveal">
+                    <div class="stat-number">WHO</div>
+                    <div class="stat-label">Symposium representative, UK</div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <hr class="divider" />
 
@@ -915,8 +1308,10 @@
                         </p>
                     </div>
                     <p class="about-quote">
-                        ★ Recognised as a Rising Leader in Keele University's "75 Faces of Keele" and featured
-                        in the Florence Nightingale Foundation's 90th anniversary celebrations.
+                        ★ In 2025, addressed the House of Lords at the launch of the State of the World's Nursing Report,
+                        and represented the UK at the WHO Symposium on Workforce Optimisation. Recognised as a Rising Leader
+                        in Keele University's "75 Faces of Keele" and named as a contributor to the Florence Nightingale
+                        Foundation's Anti-Racism Statement alongside NHS Chief Nurses.
                     </p>
                 </div>
                 <div class="about-image-card reveal">
@@ -924,6 +1319,67 @@
                         alt="Lincoln Gombedza — Registered Learning Disability Nurse and Practice Educator" />
                     <div class="caption">RNLD · Practice Educator · Citizen Developer</div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+       LEADERSHIP & RECOGNITION
+  ═══════════════════════════════════════════════════════ -->
+    <section class="leadership">
+        <div class="container">
+            <h2 class="reveal">Policy &amp; <span class="accent">Leadership</span></h2>
+            <p class="section-sub reveal">Shaping the future of nursing at the highest levels.</p>
+            <div class="leadership-grid">
+
+                <div class="leadership-card reveal">
+                    <div class="l-icon">🏛️</div>
+                    <div class="l-tag">Policy · NHS England</div>
+                    <h3>Co-Chair, CNO Digital &amp; Technology Working Group</h3>
+                    <p>Appointed by Chief Nursing Officer Duncan Burton to co-chair the Digital and Technology Working Group for the Professional Strategy for Nursing and Midwifery in England — shaping the NHS 10-Year Plan's shift from analogue to digital.</p>
+                    <span class="l-year">2025 · Spring Strategy Launch</span>
+                </div>
+
+                <div class="leadership-card reveal">
+                    <div class="l-icon">🌐</div>
+                    <div class="l-tag">International · WHO</div>
+                    <h3>UK Representative, WHO Symposium on Workforce Optimisation</h3>
+                    <p>Represented the United Kingdom at the World Health Organisation Symposium on Workforce Optimisation in 2025, presenting his vision for AI-enabled nursing teams and citizen-led innovation.</p>
+                    <span class="l-year">2025 · Geneva</span>
+                </div>
+
+                <div class="leadership-card reveal">
+                    <div class="l-icon">🏛️</div>
+                    <div class="l-tag">Policy · Parliament</div>
+                    <h3>House of Lords Speaker — State of the World's Nursing Report 2025</h3>
+                    <p>Addressed the House of Lords at the launch of the State of the World's Nursing Report 2025, calling for bold action to strengthen and elevate the nursing profession globally.</p>
+                    <span class="l-year">2025 · Westminster</span>
+                </div>
+
+                <div class="leadership-card reveal">
+                    <div class="l-icon">🌍</div>
+                    <div class="l-tag">Global · Nursing Now</div>
+                    <h3>European Hub Lead, Nursing Now Challengers' Committee</h3>
+                    <p>Leads the European regional hub for the Nursing Now Challenge, connecting nursing innovators across WHO's European region and amplifying nursing voices in global health policy.</p>
+                    <span class="l-year">Ongoing</span>
+                </div>
+
+                <div class="leadership-card reveal">
+                    <div class="l-icon">📋</div>
+                    <div class="l-tag">Clinical · BMJ</div>
+                    <h3>BMJ Future Health Committee Member</h3>
+                    <p>Serving on the BMJ Future Health Committee, contributing nursing and clinical AI perspectives to one of the world's most prestigious medical journals.</p>
+                    <span class="l-year">Ongoing</span>
+                </div>
+
+                <div class="leadership-card reveal">
+                    <div class="l-icon">🏅</div>
+                    <div class="l-tag">Recognition · Keele University</div>
+                    <h3>Keele Alumni Achievement Award &amp; 75 Faces of Keele</h3>
+                    <p>Winner of the Keele Alumni Achievement Award at the Keele Health and Care Partnership Awards 2023 and featured in the prestigious 75 Faces of Keele Rising Leaders exhibition.</p>
+                    <span class="l-year">2023 · Rising Leader</span>
+                </div>
+
             </div>
         </div>
     </section>
@@ -1021,7 +1477,7 @@
                             assessments, care plans, and clinical observations — so nursing
                             data finally speaks the same language across systems.
                         </p>
-                        <a href="#" class="btn btn-outline">
+                        <a href="https://github.com/Clinical-Quality-Artifical-Intelligence/open-nursing-core-ig" target="_blank" class="btn btn-outline">
                             View the IG &nbsp;→
                         </a>
                     </div>
@@ -1109,7 +1565,7 @@
                             clinical triage works accurately across all skin tones — because
                             clinical AI that only works for some patients isn't clinical AI.
                         </p>
-                        <a href="#" class="btn btn-outline">
+                        <a href="https://huggingface.co/NurseCitizenDeveloper/ewaast-medgemma-1.5-4b" target="_blank" class="btn btn-outline">
                             View the project &nbsp;→
                         </a>
                     </div>
@@ -1141,6 +1597,128 @@
                         <a href="#" class="btn btn-outline">
                             Explore &nbsp;→
                         </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+       STUDENT NURSE TOOLS
+  ═══════════════════════════════════════════════════════ -->
+    <section class="student-tools">
+        <div class="container">
+            <h2 class="reveal">Tools for <span class="accent">Student Nurses</span></h2>
+            <p class="section-sub reveal">Free, open-source apps built for nursing education — no login, no cost, no data collected.</p>
+            <div class="tools-grid">
+
+                <div class="tool-card reveal">
+                    <div class="t-icon">📚</div>
+                    <div class="t-tag">Evidence-Based Practice</div>
+                    <h3>EBP Research Tool</h3>
+                    <p>Search PubMed and ClinicalTrials.gov simultaneously. Evidence graded using the Melnyk hierarchy with APA 7th and AMA citations.</p>
+                    <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/nursing-ebp-tool" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
+                </div>
+
+                <div class="tool-card reveal">
+                    <div class="t-icon">💊</div>
+                    <div class="t-tag">Pharmacology</div>
+                    <h3>Drug Card Generator</h3>
+                    <p>Generate nursing drug cards from openFDA. Includes nursing considerations, black box warnings, drug interactions, and side-by-side compare.</p>
+                    <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/nursing-drug-cards" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
+                </div>
+
+                <div class="tool-card reveal">
+                    <div class="t-icon">📝</div>
+                    <div class="t-tag">NCLEX Preparation</div>
+                    <h3>NCLEX Practice Questions</h3>
+                    <p>MCQ, SATA, and dosage calculation questions with full rationales, score breakdown, and wrong answer review across all clinical categories.</p>
+                    <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/nclex-prep" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
+                </div>
+
+                <div class="tool-card reveal">
+                    <div class="t-icon">⚠️</div>
+                    <div class="t-tag">Patient Safety</div>
+                    <h3>Medication Safety Checker</h3>
+                    <p>ISMP high-alert medications, drug interaction checker via RxNorm, dose safety check, LASA warnings, and the Nine Rights checklist.</p>
+                    <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/medication-safety" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
+                </div>
+
+                <div class="tool-card reveal">
+                    <div class="t-icon">🏥</div>
+                    <div class="t-tag">Clinical Reasoning</div>
+                    <h3>Case Study Builder</h3>
+                    <p>10 clinical case studies (STEMI, DKA, Sepsis, Stroke &amp; more) with ADPIE reasoning, NCLEX-style MCQs, NANDA care plans, and downloadable export.</p>
+                    <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/nursing-case-studies" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
+                </div>
+
+                <div class="tool-card reveal">
+                    <div class="t-icon">🩹</div>
+                    <div class="t-tag">Skin &amp; Wound Care</div>
+                    <h3>Wound Assessment Tool</h3>
+                    <p>TIMPE + EPUAP assessment calibrated across Fitzpatrick I–VI skin tones. Includes SSKIN bundle, escalation triggers, SBAR template, and .docx export.</p>
+                    <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/nursing-wound-assessment" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
+                </div>
+
+                <div class="tool-card reveal">
+                    <div class="t-icon">✍️</div>
+                    <div class="t-tag">Academic Writing · BYOK</div>
+                    <h3>AI Research &amp; Academic Writer</h3>
+                    <p>Literature reviews (PICO/PRISMA), essays, dissertations, reflective accounts, NMC revalidation CPD, and essay reviewer — all aligned to UK nursing standards.</p>
+                    <a href="https://huggingface.co/spaces/NurseCitizenDeveloper/nursing-research-writer" target="_blank" class="btn btn-outline">Try it live &nbsp;→</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+       SPEAKING
+  ═══════════════════════════════════════════════════════ -->
+    <section class="speaking">
+        <div class="container">
+            <h2 class="reveal">Speaking &amp; <span class="accent">Appearances</span></h2>
+            <p class="section-sub reveal">From the ward to the world stage.</p>
+            <div class="speaking-list">
+
+                <div class="speaking-item reveal">
+                    <div class="s-icon">🏛️</div>
+                    <div class="s-content">
+                        <div class="s-venue">Parliament · London</div>
+                        <h3>House of Lords — State of the World's Nursing Report 2025</h3>
+                        <p>Called for bold, urgent action to strengthen and elevate the nursing profession globally at this landmark parliamentary launch.</p>
+                        <div class="s-year">2025</div>
+                    </div>
+                </div>
+
+                <div class="speaking-item reveal">
+                    <div class="s-icon">🌐</div>
+                    <div class="s-content">
+                        <div class="s-venue">WHO · International</div>
+                        <h3>WHO Symposium on Workforce Optimisation</h3>
+                        <p>Presented his vision for AI-enabled nursing teams and citizen-led healthcare innovation as the UK representative.</p>
+                        <div class="s-year">2025</div>
+                    </div>
+                </div>
+
+                <div class="speaking-item reveal">
+                    <div class="s-icon">💻</div>
+                    <div class="s-content">
+                        <div class="s-venue">Digital Rewired · London</div>
+                        <h3>Digital Rewired 2023</h3>
+                        <p>Spoke on the role of nurse citizen developers in transforming NHS digital capability from the frontline up.</p>
+                        <div class="s-year">2023</div>
+                    </div>
+                </div>
+
+                <div class="speaking-item reveal">
+                    <div class="s-icon">🏥</div>
+                    <div class="s-content">
+                        <div class="s-venue">CHIME International</div>
+                        <h3>CHIME CIO Summit</h3>
+                        <p>Addressed health CIOs on bridging the gap between clinical need and digital development through nurse-led innovation.</p>
+                        <div class="s-year">2023</div>
                     </div>
                 </div>
 
@@ -1196,27 +1774,35 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════════════
+       CONNECT CTA
+  ═══════════════════════════════════════════════════════ -->
+    <section class="connect-cta">
+        <div class="container">
+            <h2 class="reveal">Let's <span class="accent">connect</span>.</h2>
+            <p class="reveal">Collaborations, speaking invitations, or just a good conversation about nursing and AI.</p>
+            <div class="cta-buttons reveal">
+                <a href="https://calendly.com/clinyqai/free-discovery-call-20-mins" target="_blank" class="btn btn-white" style="font-size:1.05rem; padding:16px 32px;">
+                    📅 Book a Discovery Call
+                </a>
+                <a href="https://www.linkedin.com/company/nursing-citizen-development" target="_blank" class="btn btn-ghost">
+                    LinkedIn Page
+                </a>
+                <a href="https://github.com/Clinical-Quality-Artifical-Intelligence" target="_blank" class="btn btn-ghost">
+                    GitHub
+                </a>
+                <a href="https://huggingface.co/NurseCitizenDeveloper" target="_blank" class="btn btn-ghost">
+                    Hugging Face
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
        FOOTER
   ═══════════════════════════════════════════════════════ -->
     <footer>
         <div class="container">
-            <h2 class="reveal">Let's <span class="accent">connect</span>.</h2>
-            <p class="reveal">Collaborations, speaking, or just a good conversation about nursing and AI.</p>
-            <div class="reveal" style="margin-bottom:28px;">
-                <a href="https://calendly.com/clinyqai/free-discovery-call-20-mins?month=2026-03" target="_blank"
-                    class="btn btn-primary" style="font-size:1.05rem; padding:16px 32px;">
-                    📅 Book a Discovery Call
-                </a>
-            </div>
-            <div class="footer-links reveal">
-                <a href="https://github.com/Clinical-Quality-Artifical-Intelligence" target="_blank"
-                    class="btn btn-outline" style="font-size:0.9rem; padding:10px 20px;">GitHub</a>
-                <a href="https://huggingface.co/NurseCitizenDeveloper" target="_blank" class="btn btn-outline"
-                    style="font-size:0.9rem; padding:10px 20px;">Hugging Face</a>
-                <a href="https://www.linkedin.com/in/lincolngombedza/" target="_blank" class="btn btn-outline"
-                    style="font-size:0.9rem; padding:10px 20px;">LinkedIn</a>
-            </div>
-            <p class="copyright">© 2026 Lincoln Gombedza · Nurse Citizen Developer</p>
+            <p class="copyright">© 2026 Lincoln Gombedza · Nurse Citizen Developer · <a href="https://nursingcitizendevelopment.com" target="_blank" style="color:inherit;">nursingcitizendevelopment.com</a></p>
         </div>
     </footer>
 
